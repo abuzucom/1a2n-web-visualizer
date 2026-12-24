@@ -17,11 +17,9 @@ use [Semantic Versioning](https://semver.org/).
   1.1.8. `eslint-scope` 9.1.3 drops `esrecurse` and `@types/esrecurse`.
 - Bump `actions/setup-node` from v7.1.0 to v7.2.0 in `checks.yml`.
 
-### Added
-- Add `tests/test_setup_node_pin.py`. The test holds every
-  `actions/setup-node` step to the reviewed v7.2.0 commit and comment.
-  Synthetic workflows prove that a wrong commit, a tag reference, and a
-  mismatched comment each fail.
+- `tests/test_action_version_pins.py` lists `actions/setup-node` v7.2.0
+  as a reviewed pin. The test holds all four `checks.yml` steps to that
+  commit and version comment.
 
 ## [1.25.1] (2026-11-27)
 
