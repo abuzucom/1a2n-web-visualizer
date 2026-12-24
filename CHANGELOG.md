@@ -4,9 +4,12 @@ This file records all notable changes to this project. The format loosely
 follows [Keep a Changelog](https://keepachangelog.com/). This project aims to
 use [Semantic Versioning](https://semver.org/).
 
-## [1.25.2] (2026-12-24)
+## [1.25.3] (2026-12-24)
 
 ### Changed
+- Dependabot ignores major version updates of `actions/setup-python`.
+  The template workflows keep the template pin. `check_compliance_tree.py`
+  trusts only that commit.
 - Bump the development dependencies `acorn` from 8.19.0 to 8.19.2 and
   `eslint` from 10.15.0 to 10.17.0. The lockfile moves `minimatch` from
   11.0.8 to 11.0.17.
