@@ -10,11 +10,18 @@ use [Semantic Versioning](https://semver.org/).
 - Bump the development dependencies `acorn` from 8.19.0 to 8.19.2 and
   `eslint` from 10.15.0 to 10.17.0. The lockfile moves `minimatch` from
   11.0.8 to 11.0.17.
+- The `eslint` bump also moves these transitive lockfile entries:
+  `@eslint/config-array` from 0.23.6 to 0.23.7, `eslint-scope` from 9.1.2
+  to 9.1.3, `@types/estree` from 1.0.9 to 1.0.11, `brace-expansion` from
+  5.0.13 to 5.1.6, and `@isaacs/nonrecursive-glob-match` from 1.1.0 to
+  1.1.8. `eslint-scope` 9.1.3 drops `esrecurse` and `@types/esrecurse`.
 - Bump `actions/setup-node` from v7.1.0 to v7.2.0 in `checks.yml`.
 
 ### Added
 - Add `tests/test_setup_node_pin.py`. The test holds every
   `actions/setup-node` step to the reviewed v7.2.0 commit and comment.
+  Synthetic workflows prove that a wrong commit, a tag reference, and a
+  mismatched comment each fail.
 
 ## [1.25.1] (2026-11-27)
 
