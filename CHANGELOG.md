@@ -16,7 +16,6 @@ use [Semantic Versioning](https://semver.org/).
   5.0.13 to 5.1.6, and `@isaacs/nonrecursive-glob-match` from 1.1.0 to
   1.1.8. `eslint-scope` 9.1.3 drops `esrecurse` and `@types/esrecurse`.
 - Bump `actions/setup-node` from v7.1.0 to v7.2.0 in `checks.yml`.
-
 - `tests/test_action_version_pins.py` lists `actions/setup-node` v7.2.0
   as a reviewed pin. The test holds all four `checks.yml` steps to that
   commit and version comment.
