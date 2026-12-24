@@ -43,6 +43,15 @@ updates:
       - "github-actions"
     commit-message:
       prefix: "ci"
+    ignore:
+      # The adopted template workflows keep the template pin of
+      # actions/setup-python. scripts/check_compliance_tree.py trusts only
+      # that commit. A major bump there fails Immutable Compliance. The
+      # abuzucom/agents template owns the pin. Remove this rule after the
+      # template moves the pin.
+      - dependency-name: "actions/setup-python"
+        update-types:
+          - "version-update:semver-major"
     groups:
       github-actions:
         update-types:
