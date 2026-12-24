@@ -22,6 +22,9 @@ REVIEWED_ACTION_PINS = {
         "3a2844b7e9c422d3c10d287c895573f7108da1b3": ("v9.0.0", {"v9.0.0"}),
         "f28e40c7f34bde8b3046d885e986cb6290c5673b": ("v7.1.0", {"v7.1.0"}),
     },
+    "actions/setup-node": {
+        "8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce": ("v7.2.0", {"v7.2.0"}),
+    },
     "actions/upload-code-coverage": {
         "2b21a77928be8d5168c2b9581a67f2adbebacc52": ("v1.4.4", {"v1.4.4"}),
     },
