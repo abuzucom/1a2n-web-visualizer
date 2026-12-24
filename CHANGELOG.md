@@ -12,6 +12,10 @@ use [Semantic Versioning](https://semver.org/).
   11.0.8 to 11.0.17.
 - Bump `actions/setup-node` from v7.1.0 to v7.2.0 in `checks.yml`.
 
+### Added
+- Add `tests/test_setup_node_pin.py`. The test holds every
+  `actions/setup-node` step to the reviewed v7.2.0 commit and comment.
+
 ## [1.25.1] (2026-11-27)
 
 ### Added
