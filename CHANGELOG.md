@@ -4,9 +4,22 @@ This file records all notable changes to this project. The format loosely
 follows [Keep a Changelog](https://keepachangelog.com/). This project aims to
 use [Semantic Versioning](https://semver.org/).
 
-## [1.25.5] (2026-12-29)
+## [1.25.6] (2026-12-29)
+
+### Security
+- Override `cmake-js` from 3.7.3 to 9.0.0. `milkdrop-shader-converter` 0.0.8
+  requests the old release. That release needs vulnerable `tar` and
+  `unzipper` versions. The override moves `tar` from 3.2.3 to 8.1.12. It
+  removes `unzipper`, `request`, `form-data`, `traceur`, and more than 100
+  other packages from the lockfile.
+- Bump `cross-spawn` from 7.0.6 to 7.1.2 and `semver` to 7.8.6 in the
+  lockfile.
+- Add `tests/test_converter_build_dependencies.js`. The test holds the
+  patched versions and runs the overridden `cmake-js`.
 
 ### Changed
+- The documented converter build command passes
+  `--CDCMAKE_CXX_STANDARD=17`. `cmake-js` 9 rejects `--std`.
 - Bump the agents-personas callers from 1.0.0 to 1.6.2. Every `uses:` pin and
   `personas_ref` names commit `9d9b9e719975ee42e0add010fb51ac068f5eeda8`.
   The three wiring tests hold that commit.

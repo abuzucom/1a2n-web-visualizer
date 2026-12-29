@@ -26,6 +26,7 @@
   ],
   "license": "MIT",
   "overrides": {
+    "cmake-js": "9.0.0",
     "lodash": "4.18.1"
   },
   "devDependencies": {
