@@ -23,7 +23,7 @@ same head. It publishes a `euler / quality` check run. The euler review skips
 `tests/**`. The test suite holds destructive command fixtures for the gates.
 
 Both callers pin the reusable workflow and `personas_ref` to agents-personas
-commit `1649e5c9710fd85d6cca12006e344af27a5404a6`, version 1.0.0. One
+commit `9d9b9e719975ee42e0add010fb51ac068f5eeda8`, version 1.6.2. One
 revision for both keeps the policy and its runner together. Change the pin
 only on purpose. Record the change in `CHANGELOG.md`.
 
