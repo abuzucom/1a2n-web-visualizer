@@ -26,7 +26,7 @@
  *                                        the root postinstall that would
  *                                        otherwise do this automatically)
  *   4. cd node_modules/milkdrop-shader-converter && \
- *        npx cmake-js compile --std=c++17 -G "Unix Makefiles"
+ *        npx cmake-js compile -G "Unix Makefiles" --CDCMAKE_CXX_STANDARD=17
  * Step 4 (the actual native compile) is always manual regardless of which
  * install mode you used -- package-level "install" scripts like this
  * one's `cmake-js compile` are exactly the kind of arbitrary code
