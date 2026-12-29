@@ -4,9 +4,12 @@ This file records all notable changes to this project. The format loosely
 follows [Keep a Changelog](https://keepachangelog.com/). This project aims to
 use [Semantic Versioning](https://semver.org/).
 
-## [1.25.4] (2026-12-29)
+## [1.25.5] (2026-12-29)
 
 ### Changed
+- Bump the agents-personas callers from 1.0.0 to 1.6.2. Every `uses:` pin and
+  `personas_ref` names commit `9d9b9e719975ee42e0add010fb51ac068f5eeda8`.
+  The three wiring tests hold that commit.
 - Update `.compliance-tree-exemptions.json` for agents-personas 1.6.2. The
   manifest binds three reusable workflows to commit
   `9d9b9e719975ee42e0add010fb51ac068f5eeda8`. It also records the SHA-256 of
