@@ -84,7 +84,7 @@ the template's five.
 
 ### Persona review callers
 
-Expected to differ. Every agents-personas caller pins 1.0.0 at `1649e5c`.
+Expected to differ. Every agents-personas caller pins 1.6.2 at `9d9b9e7`.
 The template pins 0.22.0 at `c43f459`. `abuzucom/agents#182` tracks the
 template pin. The affected files:
 
