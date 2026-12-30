@@ -4,7 +4,7 @@ This file records all notable changes to this project. The format loosely
 follows [Keep a Changelog](https://keepachangelog.com/). This project aims to
 use [Semantic Versioning](https://semver.org/).
 
-## [1.25.7] (2026-12-30)
+## [1.25.8] (2026-12-30)
 
 ### Added
 - Dependabot watches the Caddy base image in `Dockerfile` and the pinned
@@ -12,6 +12,12 @@ use [Semantic Versioning](https://semver.org/).
   Both new entries target `develop`.
 - Add `tests/test_dependabot_update_coverage.py`. The test holds an update
   entry for each root manifest and the `develop` target for every entry.
+
+### Security
+- Bump `tar` from 8.1.12 to 8.2.3 and `minimatch` from 11.0.17 to 11.0.31 in
+  the lockfile. The lockfile also moves `@isaacs/nonrecursive-glob-match` from
+  1.1.8 to 1.1.14 because `minimatch` 11.0.31 requires it. Only development
+  tools use these packages.
 
 ## [1.25.6] (2026-12-29)
 
