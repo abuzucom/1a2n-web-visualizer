@@ -4,6 +4,15 @@ This file records all notable changes to this project. The format loosely
 follows [Keep a Changelog](https://keepachangelog.com/). This project aims to
 use [Semantic Versioning](https://semver.org/).
 
+## [1.25.7] (2026-12-30)
+
+### Added
+- Dependabot watches the Caddy base image in `Dockerfile` and the pinned
+  Python tools in `requirements-checkers.txt` and `requirements-ruff.txt`.
+  Both new entries target `develop`.
+- Add `tests/test_dependabot_update_coverage.py`. The test holds an update
+  entry for each root manifest and the `develop` target for every entry.
+
 ## [1.25.6] (2026-12-29)
 
 ### Security

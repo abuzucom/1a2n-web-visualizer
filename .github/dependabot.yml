@@ -1,9 +1,11 @@
 # Dependabot configuration
 # https://docs.github.com/en/code-security/dependabot
 #
-# Two update surfaces in this repo:
+# Four update surfaces in this repo:
 #   - JavaScript deps in package.json + package-lock.json (npm)
 #   - Actions pinned in .github/workflows/*        (github-actions)
+#   - Caddy base image in Dockerfile              (docker)
+#   - Hash-pinned Python tools in requirements-*.txt (pip)
 version: 2
 updates:
   # JavaScript / TypeScript dependencies (npm).
@@ -57,3 +59,34 @@ updates:
         update-types:
           - "minor"
           - "patch"
+
+  # Caddy base image in the Dockerfile.
+  - package-ecosystem: "docker"
+    directory: "/"
+    # Dependency updates land on the staging branch. The production branch
+    # receives them through the develop to main promotion.
+    target-branch: "develop"
+    schedule:
+      interval: "weekly"
+      day: "monday"
+    labels:
+      - "dependencies"
+    commit-message:
+      prefix: "deps"
+
+  # Hash-pinned Python tools in requirements-*.txt.
+  # No group joins PyYAML and ruff. requirements-checkers.txt needs gate
+  # approval. A shared pull request would hold every ruff bump to that
+  # approval.
+  - package-ecosystem: "pip"
+    directory: "/"
+    # Dependency updates land on the staging branch. The production branch
+    # receives them through the develop to main promotion.
+    target-branch: "develop"
+    schedule:
+      interval: "weekly"
+      day: "monday"
+    labels:
+      - "dependencies"
+    commit-message:
+      prefix: "deps-dev"
