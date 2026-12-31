@@ -4,7 +4,7 @@ This file records all notable changes to this project. The format loosely
 follows [Keep a Changelog](https://keepachangelog.com/). This project aims to
 use [Semantic Versioning](https://semver.org/).
 
-## [1.25.12] (2026-12-31)
+## [1.25.13] (2026-12-31)
 
 ### Security
 - Bump PyYAML from 6.0.3 to 6.0.5 in `requirements-checkers.txt` and in the
@@ -25,8 +25,13 @@ use [Semantic Versioning](https://semver.org/).
   the SHA-256 of the matching `persona-review-labels.yml`.
 
 ### Fixed
-- Set the version in `package.json` and `package-lock.json` to 1.25.12. Both
-  files stated 1.25.3 while this changelog advanced.
+- Set the version in `package.json` and `package-lock.json` to the newest
+  changelog version. Both files stated 1.25.3 while this changelog advanced.
+
+### Added
+- Add `tests/test_package_version_sync.py`. The test holds `package.json` and
+  `package-lock.json` to the newest changelog version. Every changelog version
+  bump now needs the same version in both files.
 
 ## [1.25.8] (2026-12-30)
 
