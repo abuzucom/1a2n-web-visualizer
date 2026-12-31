@@ -9,8 +9,8 @@ use [Semantic Versioning](https://semver.org/).
 ### Security
 - Bump PyYAML from 6.0.3 to 6.0.5 in `requirements-checkers.txt` and in the
   three `.pre-commit-config.yaml` hooks that pin it. The 6.0.5 release limits
-  base 60 integer parsing for CVE-2026-142207. Only the policy checks and their
-  tests use PyYAML.
+  base 60 integer parsing for CVE-2026-142207. Only the policy scripts and tests
+  use PyYAML.
 
 ## [1.25.8] (2026-12-30)
 
