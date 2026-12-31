@@ -4,7 +4,7 @@ This file records all notable changes to this project. The format loosely
 follows [Keep a Changelog](https://keepachangelog.com/). This project aims to
 use [Semantic Versioning](https://semver.org/).
 
-## [1.25.11] (2026-12-31)
+## [1.25.12] (2026-12-31)
 
 ### Security
 - Bump PyYAML from 6.0.3 to 6.0.5 in `requirements-checkers.txt` and in the
@@ -23,6 +23,10 @@ use [Semantic Versioning](https://semver.org/).
 - Update `.compliance-tree-exemptions.json` for agents-personas 1.19.1. The
   manifest binds three reusable workflows to the new commit. It also records
   the SHA-256 of the matching `persona-review-labels.yml`.
+
+### Fixed
+- Set the version in `package.json` and `package-lock.json` to 1.25.12. Both
+  files stated 1.25.3 while this changelog advanced.
 
 ## [1.25.8] (2026-12-30)
 
