@@ -4,13 +4,17 @@ This file records all notable changes to this project. The format loosely
 follows [Keep a Changelog](https://keepachangelog.com/). This project aims to
 use [Semantic Versioning](https://semver.org/).
 
-## [1.25.9] (2026-12-31)
+## [1.25.10] (2026-12-31)
 
 ### Security
 - Bump PyYAML from 6.0.3 to 6.0.5 in `requirements-checkers.txt` and in the
   three `.pre-commit-config.yaml` hooks that pin it. The 6.0.5 release limits
   base 60 integer parsing for CVE-2026-142207. Only the policy scripts and tests
   use PyYAML.
+
+### Changed
+- Bump ruff from 0.16.9 to 0.17.8 in `requirements-ruff.txt`. The `tools/`
+  lint check reports no finding under the new version.
 
 ## [1.25.8] (2026-12-30)
 
