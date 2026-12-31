@@ -175,11 +175,11 @@ jobs:
       checks: write
       contents: read
       pull-requests: write
-    # agents-personas 1.6.2. Keep the uses: pin and personas_ref on the same
+    # agents-personas 1.19.1. Keep the uses: pin and personas_ref on the same
     # commit.
-    uses: abuzucom/agents-personas/.github/workflows/euler-quality-review.yml@9d9b9e719975ee42e0add010fb51ac068f5eeda8
+    uses: abuzucom/agents-personas/.github/workflows/euler-quality-review.yml@e66cbfd223eecf1172cb9bcefe9e4f8038acb631
     with:
-      personas_ref: "9d9b9e719975ee42e0add010fb51ac068f5eeda8"
+      personas_ref: "e66cbfd223eecf1172cb9bcefe9e4f8038acb631"
       pr_number: ${{ needs.resolve.outputs.pr_number }}
       base_sha: ${{ needs.resolve.outputs.base_sha }}
       head_sha: ${{ needs.resolve.outputs.head_sha }}

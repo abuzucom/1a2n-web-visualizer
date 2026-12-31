@@ -23,12 +23,13 @@ same head. It publishes a `euler / quality` check run. The euler review skips
 `tests/**`. The test suite holds destructive command fixtures for the gates.
 
 Both callers pin the reusable workflow and `personas_ref` to agents-personas
-commit `9d9b9e719975ee42e0add010fb51ac068f5eeda8`, version 1.6.2. One
+commit `e66cbfd223eecf1172cb9bcefe9e4f8038acb631`, version 1.19.1. One
 revision for both keeps the policy and its runner together. Change the pin
 only on purpose. Record the change in `CHANGELOG.md`.
 
 Both callers set `fail_on_block: true`. A `BLOCK` verdict fails the check. A
-`NEEDS-HUMAN` verdict warns and concludes neutral.
+`NEEDS-HUMAN` verdict warns and concludes neutral. A review that fails before
+a verdict also warns and concludes neutral. Neither result blocks a merge.
 
 A pull request from a fork receives a skipped check from the engine and no
 provider secret.

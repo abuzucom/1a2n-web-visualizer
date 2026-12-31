@@ -4,7 +4,7 @@ This file records all notable changes to this project. The format loosely
 follows [Keep a Changelog](https://keepachangelog.com/). This project aims to
 use [Semantic Versioning](https://semver.org/).
 
-## [1.25.10] (2026-12-31)
+## [1.25.11] (2026-12-31)
 
 ### Security
 - Bump PyYAML from 6.0.3 to 6.0.5 in `requirements-checkers.txt` and in the
@@ -15,6 +15,14 @@ use [Semantic Versioning](https://semver.org/).
 ### Changed
 - Bump ruff from 0.16.9 to 0.17.8 in `requirements-ruff.txt`. The `tools/`
   lint check reports no finding under the new version.
+- Bump the agents-personas callers from 1.6.2 to 1.19.1. Every `uses:` pin and
+  `personas_ref` names commit `e66cbfd223eecf1172cb9bcefe9e4f8038acb631`.
+  The three wiring tests hold that commit.
+- A review that fails before a verdict now concludes neutral. Version 1.6.2
+  failed the check. A `BLOCK` verdict still fails the check.
+- Update `.compliance-tree-exemptions.json` for agents-personas 1.19.1. The
+  manifest binds three reusable workflows to the new commit. It also records
+  the SHA-256 of the matching `persona-review-labels.yml`.
 
 ## [1.25.8] (2026-12-30)
 
