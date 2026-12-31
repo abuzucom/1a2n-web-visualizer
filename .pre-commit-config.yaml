@@ -50,7 +50,7 @@ repos:
         name: Check persist-credentials on checkout steps (Rule 11)
         entry: python scripts/check_persist_credentials.py
         language: python
-        additional_dependencies: [PyYAML==6.0.3]
+        additional_dependencies: [PyYAML==6.0.5]
         files: ^\.github/workflows/.*\.ya?ml$
       - id: check-weak-hashing
         name: Check for unjustified MD5/SHA-1 (Rule 7)
@@ -61,7 +61,7 @@ repos:
         name: Check for non-root containers (Rule 12)
         entry: python scripts/check_dockerfile_root.py
         language: python
-        additional_dependencies: [PyYAML==6.0.3]
+        additional_dependencies: [PyYAML==6.0.5]
         files: ^(Dockerfile.*|docker-compose.*\.ya?ml|compose.*\.ya?ml)$
       - id: check-secrets-heuristic
         name: Check for likely secrets (Rule 8)
@@ -88,7 +88,7 @@ repos:
         name: Parallel policy tests
         entry: python scripts/run_tests.py
         language: python
-        additional_dependencies: [PyYAML==6.0.3]
+        additional_dependencies: [PyYAML==6.0.5]
         files: ^(hooks/.*\.py|tests/.*\.py|\.(claude/settings|codex/hooks|gemini/settings|agents/hooks)\.json|\.codex/config\.toml|\.github/workflows/.*\.ya?ml|scripts/(sync|trusted_gh|trusted_git|read_git_state|run_tests|prose_policy|_commit_trailers|_pr_event|check_changelog|check_gate_adoption|check_hook_coverage|check_(banned_agents|branch_name|commit_attribution|commit_message|compliance_tree|dockerfile_root|external_pr_refs|git_identity|hedging|local_paths|persist_credentials|pull_request_message|secrets_heuristic|weak_hashing)|complete_gate_adoption)\.py|\.local-path-allowlist|scripts/(prose_bans|banned_models)\.txt)$
         pass_filenames: false
       - id: check-git-identity
