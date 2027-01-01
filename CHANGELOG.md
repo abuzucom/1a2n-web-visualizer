@@ -13,6 +13,7 @@ use [Semantic Versioning](https://semver.org/).
 - Review pull requests with `abuzucom/agents-personas` v1.19.1. The foucault,
   euler, and freeman reviews run on every pull request. The adorno, generay,
   and havel reviews run on a label.
+- Raise the shard limit of the gate tests to 180 seconds in `checks.yml`.
 
 ## [1.25.8] (2026-12-30)
 

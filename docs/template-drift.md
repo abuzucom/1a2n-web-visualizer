@@ -24,6 +24,8 @@ its copies, `scripts/`, `hooks/`, `skills/`, `tests/`, `broker/`,
 
 ## Current drift
 
+- `checks.yml` sets a 180 second shard limit. `sync-check.yml` keeps the
+  template limits.
 - `Makefile`, `sync-check.yml`, and `scripts/check_agent_prose_gate.py` name
   the prose files of this repository.
 - `.gitattributes`, `.claudeignore`, `.editorconfig`, and `.gitignore` hold
