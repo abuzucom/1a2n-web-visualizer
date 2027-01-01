@@ -18,7 +18,7 @@ __pycache__/
 GEMINI.md
 CONVENTIONS.md
 
-# Local source archives and temporary curation artifacts
+# Local entries
 *.zip
 experimental-approved-*.json
 experimental-duplicate-report.json

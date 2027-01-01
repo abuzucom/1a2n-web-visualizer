@@ -1,10 +1,5 @@
 #!/usr/bin/env python3
-"""Cover the foucault pull request security review wiring.
-
-Adapted from the agents template test of the same name. This repository pins
-a newer agents-personas release than the template. docs/template-drift.md
-records the difference.
-"""
+"""Cover the foucault pull request security review wiring."""
 import re
 import unittest
 from pathlib import Path
@@ -13,8 +8,8 @@ import yaml
 
 ROOT = Path(__file__).resolve().parent.parent
 WORKFLOW_PATH = ROOT / ".github" / "workflows" / "security-review-pr.yml"
-# agents-personas 1.6.2. The uses: pin and personas_ref must name this commit.
-PINNED_COMMIT = "9d9b9e719975ee42e0add010fb51ac068f5eeda8"
+# agents-personas 1.19.1. The uses: pin and personas_ref must name this commit.
+PINNED_COMMIT = "e66cbfd223eecf1172cb9bcefe9e4f8038acb631"
 REUSABLE_WORKFLOW = (
     "abuzucom/agents-personas/.github/workflows/foucault-security-review.yml"
 )

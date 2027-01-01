@@ -10,7 +10,7 @@ Vercel deploys it from the `main` branch. The `develop` branch deploys to
 
 All entry points share one controller module:
 
-- `src/obs.html` provides an on-screen control panel. The panel covers device selection, preset management, and auto-cycle configuration. Press <kbd>H</kbd> to hide the panel. The page keeps the selected audio input across reloads. An OBS scene refresh therefore reconnects that input instead of the system default.
+- `src/obs.html` provides an on-screen control panel. The panel covers device selection, preset management, and auto-cycle configuration. Press <kbd>H</kbd> to hide the panel. The page keeps the selected audio input across reloads. An OBS scene refresh reconnects that input instead of the system default.
 - `src/fullscreen.html`: Provides a keyboard-controlled interface with no visible UI. It shows a five-second startup indicator, selects a random resident vendored preset, hides the cursor, and shuffles presets by default. Use it for window capture or secondary displays.
 - `src/demo.html` runs the fullscreen build against a synthetic audio track generated in the page. The presets react with no microphone permission and no virtual audio cable. The track is silent. It shares `fullscreen.css` and `fullscreen-ui.js` with the fullscreen build and adds genre, tempo, and intensity keys.
 - `src/mobile.html` provides a touch-first browser interface. Its controls cover shuffle, visit history, the interval, and hyperspeed. It does not request browser fullscreen or expose curation controls.
@@ -230,7 +230,7 @@ Vercel deploys through its Git integration. A push to `main` publishes the
 production environment, and a push to `develop` publishes the staging
 environment. No GitHub Actions workflow deploys the site.
 
-The deployment serves content over HTTPS. Browser audio capture therefore needs
+The deployment serves content over HTTPS. Browser audio capture needs
 no local workaround. In OBS, create a Browser Source in URL mode and use the
 `obs.html` URL.
 
@@ -296,9 +296,9 @@ Both gates take every decision from `hooks/_gate_core.py`. Only the parsing is
 shell-specific. `tests/test_gate_parity.py` fails when the two gates disagree.
 Each gate reads the other shell's interpreter names. A command handed across
 (`powershell -Command '...'` from Bash, `bash -c '...'` from PowerShell)
-therefore gets the same inspection. The gates split each command into tokens
+gets the same inspection. The gates split each command into tokens
 first. Equivalent spellings (`rm -Rf`, `git -C dir push --force`,
-`--force-with-lease=main:<oid>`) therefore reach the same verdict. A command
+`--force-with-lease=main:<oid>`) reach the same verdict. A command
 that fails to parse goes to the gate's prompt or denial.
 
 `require_consent.py` sends every write to a test file that already exists to a
@@ -311,7 +311,7 @@ disables every assertion above it. Bash writes reaching a test file go to the sa
 prompt, through a redirect, a here-document, `tee`, `sed -i`, `cp`, or `mv`.
 
 The gate resolves each path before classification. A symlink with a harmless
-name therefore cannot carry an edit into a test file. The gate matches hard
+name cannot carry an edit into a test file. The gate matches hard
 links by inode. It gates every test file that resolves outside the project
 root. The same rule applies to a link redirect and to a directly named path.
 
@@ -348,7 +348,7 @@ not the other fails the other's suite.
 | `scripts/check_changelog.py` | Versioned, dated changelog that advances per PR | Yes |
 | `scripts/check_git_identity.py`, `scripts/check_commit_attribution.py` | Git identity and attribution (Rule 14) | Yes |
 | `scripts/check_external_pr_refs.py` | No external repository cross-references (Rule 17) | Yes |
-| `scripts/check_ascii.py` | Same rule as `lint_style.py`, portable to any file glob | Wired into CI against `README.md`, `CHANGELOG.md`, `SECURITY.md`, and `docs/`. It reads prose. The dash rule therefore skips a table delimiter row, a list marker, and an inline code span spanning two lines |
+| `scripts/check_ascii.py` | Same rule as `lint_style.py`, portable to any file glob | Wired into CI against `README.md`, `CHANGELOG.md`, `SECURITY.md`, and `docs/`. It reads prose. The dash rule skips a table delimiter row, a list marker, and an inline code span spanning two lines |
 
 Two `abuzucom/agents-personas` model reviews run on each pull request. After
 `Immutable Compliance` completes, `.github/workflows/security-review-pr.yml`
@@ -435,7 +435,7 @@ guard. The page adds the keys below.
 | <kbd>,</kbd> / <kbd>.</kbd> | Nudge tempo in 4 BPM steps |
 | <kbd>-</kbd> / <kbd>=</kbd> | Intensity in 10% steps |
 
-Each tempo plays its own pattern. The presets therefore react to recognizably
+Each tempo plays its own pattern. The presets react to recognizably
 different music at each tempo. Add `?demo=1` to
 `fullscreen.html` for the same behavior on that page.
 

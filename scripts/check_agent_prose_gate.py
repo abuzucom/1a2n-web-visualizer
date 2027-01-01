@@ -61,15 +61,16 @@ except ModuleNotFoundError:
 TARGET_FILES = (
     "AGENTS.md",
     "README.md",
-    "CHANGELOG.md",
-    "SECURITY.md",
     "docs/template-drift.md",
-    "docs/repo-guide.md",
     "docs/project-orientation.md",
-    "docs/gate-threat-model.md",
+    "docs/pr-security-review.md",
+    "SECURITY.md",
+    "docs/repo-guide.md",
     "plan/HANDOFF.md.example",
     ".github/PULL_REQUEST_TEMPLATE.md",
     ".github/ISSUE_TEMPLATE.md",
+    "SECURITY.md.example",
+    "CONTRIBUTING.md.example",
 )
 
 DEPENDABOT_LOGIN = "dependabot[bot]"

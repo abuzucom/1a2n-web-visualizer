@@ -12,8 +12,6 @@ LOCAL_INSTALL = "python -m pip install --requirement requirements-checkers.txt"
 # PyYAML 6.0.3 publishes cp314 wheels for every runner. A newer Python has
 # none, and its sdist build would run an unhashed build backend.
 PINNED_PYTHON = "python-version: '3.14'"
-# Five installs come from the adopted template workflows. Four more come from
-# this repository's checks.yml. docs/template-drift.md records the count.
 CHECKER_INSTALL_COUNT = 9
 SYNC_CHECK_INSTALL_COUNT = 3
 

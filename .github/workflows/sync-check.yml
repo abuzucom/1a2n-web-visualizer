@@ -30,12 +30,19 @@ jobs:
         uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065  # v5.6.0
         with:
           python-version: '3.14'
+          cache: pip
+          cache-dependency-path: requirements-checkers.txt
       - name: Install checker dependencies
         run: 'python -m pip install --requirement requirements-checkers.txt --require-hashes --only-binary :all:'
+      # run_tests.py runs tests.test_trusted_gh and tests.test_gate_parity
+      # with every other module.
+      # A Windows runner starts processes and writes files far slower than
+      # Linux. Shards that take about one second on Linux took 30 to 32
+      # seconds here. The Linux and macOS jobs keep the 30 second default.
       - name: Run tests
+        env:
+          AGENTS_TEST_SHARD_TIMEOUT_SECONDS: '90'
         run: python scripts/run_tests.py
-      - name: Verify trusted GitHub CLI routing
-        run: python -m unittest tests.test_trusted_gh tests.test_gate_parity -v
 
   tests-macos:
     runs-on: macos-latest
@@ -49,10 +56,45 @@ jobs:
         uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065  # v5.6.0
         with:
           python-version: '3.14'
+          cache: pip
+          cache-dependency-path: requirements-checkers.txt
       - name: Install checker dependencies
         run: 'python -m pip install --requirement requirements-checkers.txt --require-hashes --only-binary :all:'
       - name: Run tests
         run: python scripts/run_tests.py
+
+  pi-extension:
+    # The pinned pi extension test drives the real broker and gates through
+    # Python and Git. Each runner proves the extension, the broker, and the
+    # pin hold on its platform.
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, macos-latest, windows-latest]
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 30
+    env:
+      PI_POLICY_PYTHON: python
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262  # v4.4.0
+        with:
+          persist-credentials: false
+      # The broker, the pi gate, and the adoption checker it runs import only
+      # the standard library. This job installs no checker dependency.
+      - name: Set up Python
+        uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065  # v5.6.0
+        with:
+          python-version: '3.14'
+      # Node 24 strips TypeScript types by default. The extension imports only
+      # Node built-ins and one type-only import, so no npm install runs.
+      - name: Set up Node
+        uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce  # v7.2.0
+        with:
+          node-version: '24.x'
+      - name: Check the pinned pi extension copy
+        run: python scripts/check_pi_extension_pin.py
+      - name: Run the pi extension test
+        run: node --test integrations/pi/agents-gate.test.ts
 
   pr-authorship:
     # The reusable pr-checks job runs the banned-agent, identity, and
@@ -89,6 +131,8 @@ jobs:
         uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065  # v5.6.0
         with:
           python-version: '3.14'
+          cache: pip
+          cache-dependency-path: requirements-checkers.txt
       - name: Install checker dependencies
         run: 'python -m pip install --requirement requirements-checkers.txt --require-hashes --only-binary :all:'
       - name: Run sync check
@@ -113,6 +157,8 @@ jobs:
         run: python scripts/check_policy_size.py
       - name: Check gate adoption
         run: python scripts/check_gate_adoption.py
+      - name: Check the pinned pi extension copy
+        run: python scripts/check_pi_extension_pin.py
       - name: Check the shared gate files against the manifest
         run: python scripts/sync.py --check-shared
       - name: Run style lint
@@ -122,17 +168,19 @@ jobs:
       - name: Check test names and test comment narration
         run: python scripts/check_test_names.py --all
       - name: Check workflow action pins
+        env:
+          GH_TOKEN: ${{ github.token }}
         run: python scripts/check_action_pins.py
       - name: Check no untested statement entered the hooks
         run: python scripts/check_hook_coverage.py
       - name: Check American spelling (warning only)
-        run: python scripts/check_us_spelling.py AGENTS.md README.md CHANGELOG.md SECURITY.md docs/template-drift.md docs/repo-guide.md docs/project-orientation.md docs/gate-threat-model.md plan/HANDOFF.md.example .github/PULL_REQUEST_TEMPLATE.md .github/ISSUE_TEMPLATE.md
+        run: python scripts/check_us_spelling.py AGENTS.md README.md docs/template-drift.md docs/project-orientation.md docs/pr-security-review.md SECURITY.md docs/repo-guide.md plan/HANDOFF.md.example .github/PULL_REQUEST_TEMPLATE.md .github/ISSUE_TEMPLATE.md SECURITY.md.example CONTRIBUTING.md.example
       - name: Check English only (warning only)
-        run: python scripts/check_english_only.py AGENTS.md README.md CHANGELOG.md SECURITY.md docs/template-drift.md docs/repo-guide.md docs/project-orientation.md docs/gate-threat-model.md plan/HANDOFF.md.example .github/PULL_REQUEST_TEMPLATE.md .github/ISSUE_TEMPLATE.md
+        run: python scripts/check_english_only.py AGENTS.md README.md docs/template-drift.md docs/project-orientation.md docs/pr-security-review.md SECURITY.md docs/repo-guide.md plan/HANDOFF.md.example .github/PULL_REQUEST_TEMPLATE.md .github/ISSUE_TEMPLATE.md SECURITY.md.example CONTRIBUTING.md.example
       - name: Check prose policy (warning only)
-        run: python scripts/check_hedging.py AGENTS.md README.md CHANGELOG.md SECURITY.md docs/template-drift.md docs/repo-guide.md docs/project-orientation.md docs/gate-threat-model.md plan/HANDOFF.md.example .github/PULL_REQUEST_TEMPLATE.md .github/ISSUE_TEMPLATE.md
+        run: python scripts/check_hedging.py AGENTS.md README.md docs/template-drift.md docs/project-orientation.md docs/pr-security-review.md SECURITY.md docs/repo-guide.md plan/HANDOFF.md.example .github/PULL_REQUEST_TEMPLATE.md .github/ISSUE_TEMPLATE.md SECURITY.md.example CONTRIBUTING.md.example
       - name: Check delegated recovery commands
-        run: python scripts/check_anti_delegation.py AGENTS.md README.md CHANGELOG.md SECURITY.md docs/template-drift.md docs/repo-guide.md docs/project-orientation.md docs/gate-threat-model.md plan/HANDOFF.md.example .github/PULL_REQUEST_TEMPLATE.md .github/ISSUE_TEMPLATE.md
+        run: python scripts/check_anti_delegation.py AGENTS.md README.md docs/template-drift.md docs/project-orientation.md docs/pr-security-review.md SECURITY.md docs/repo-guide.md plan/HANDOFF.md.example .github/PULL_REQUEST_TEMPLATE.md .github/ISSUE_TEMPLATE.md SECURITY.md.example CONTRIBUTING.md.example
       - name: Check pull request prose (warning only)
         if: github.event_name == 'pull_request'
         run: python scripts/check_pull_request_message.py
@@ -140,6 +188,12 @@ jobs:
         if: github.event_name == 'pull_request'
         run: python scripts/check_external_pr_refs.py
       - name: Check dashes and ASCII in template files
-        run: python scripts/check_ascii.py plan/HANDOFF.md.example .github/PULL_REQUEST_TEMPLATE.md .github/ISSUE_TEMPLATE.md
+        run: python scripts/check_ascii.py plan/HANDOFF.md.example SECURITY.md.example CONTRIBUTING.md.example
       - name: Check dashes and ASCII in this repo's own prose
-        run: python scripts/check_ascii.py README.md CHANGELOG.md SECURITY.md docs/*.md
+        run: python scripts/check_ascii.py README.md CHANGELOG.md docs/template-drift.md docs/project-orientation.md docs/pr-security-review.md SECURITY.md docs/repo-guide.md docs/gate-threat-model.md .github/PULL_REQUEST_TEMPLATE.md .github/ISSUE_TEMPLATE.md
+      - name: AgentLint (advisory)
+        uses: 0xmariowu/AgentLint@6cf433c4092ee10a3162c2f4ddd68ff13b5d4aff
+        with:
+          fail-below: '0'
+          format: md
+          output-dir: agentlint-report

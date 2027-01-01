@@ -4,6 +4,16 @@ This file records all notable changes to this project. The format loosely
 follows [Keep a Changelog](https://keepachangelog.com/). This project aims to
 use [Semantic Versioning](https://semver.org/).
 
+## [1.26.0] (2027-01-01)
+
+### Changed
+- Adopt `abuzucom/agents` v2.92.0. The set covers the policy, its copies,
+  the hooks, the checkers, the skills, the policy tests, and five workflows.
+  `docs/template-drift.md` lists the local differences.
+- Review pull requests with `abuzucom/agents-personas` v1.19.1. The foucault,
+  euler, and freeman reviews run on every pull request. The adorno, generay,
+  and havel reviews run on a label.
+
 ## [1.25.8] (2026-12-30)
 
 ### Added

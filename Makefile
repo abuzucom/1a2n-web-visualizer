@@ -1,15 +1,23 @@
-# make lint covers only the AGENTS.md policy checks below, not the app's own
-# lint (npm run lint, which runs ESLint and ruff); the two are additive.
 .PHONY: sync check lint test identity changelog
 
 # Overridable so a platform without this name can supply its own:
 #   make test PYTHON=py
 PYTHON ?= python3
 
-PROSE_FILES = AGENTS.md README.md CHANGELOG.md SECURITY.md \
-	docs/template-drift.md docs/repo-guide.md docs/project-orientation.md \
-	docs/gate-threat-model.md plan/HANDOFF.md.example \
-	.github/PULL_REQUEST_TEMPLATE.md .github/ISSUE_TEMPLATE.md
+PROSE_FILES = AGENTS.md \
+	README.md \
+	CHANGELOG.md \
+	docs/template-drift.md \
+	docs/project-orientation.md \
+	docs/pr-security-review.md \
+	SECURITY.md \
+	docs/repo-guide.md \
+	docs/gate-threat-model.md \
+	plan/HANDOFF.md.example \
+	.github/PULL_REQUEST_TEMPLATE.md \
+	.github/ISSUE_TEMPLATE.md \
+	SECURITY.md.example \
+	CONTRIBUTING.md.example
 
 sync:
 	$(PYTHON) scripts/sync.py
