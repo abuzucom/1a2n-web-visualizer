@@ -4,6 +4,13 @@ This file records all notable changes to this project. The format loosely
 follows [Keep a Changelog](https://keepachangelog.com/). This project aims to
 use [Semantic Versioning](https://semver.org/).
 
+## [1.25.14] (2027-01-01)
+
+### Added
+
+- Add a Roadmap section to the README. It links the task index in the GitHub
+  issues.
+
 ## [1.25.13] (2026-12-31)
 
 ### Security

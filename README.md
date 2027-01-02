@@ -647,6 +647,11 @@ node tools/analyze_curation_history.js
 node tools/analyze_curation_history.js --csv history.csv   # also write the full table
 ```
 
+## Roadmap
+
+The roadmap lives in GitHub issues. The [task index](https://github.com/abuzucom/1a2n-web-visualizer/issues/242) shows
+which tasks can start now.
+
 ## License
 
 This project uses the MIT License. See [`LICENSE`](LICENSE) for details. The `butterchurn` library also uses the MIT License. The preset names credit the preset authors.
