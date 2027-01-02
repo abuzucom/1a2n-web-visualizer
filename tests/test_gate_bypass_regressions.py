@@ -17,6 +17,7 @@ import unittest
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import gate_corpus
 from pathlib import Path
+from test_block_destructive_bash import VALID_GATE_MODULES, create_scratch_repository
 
 REPO_ROOT = Path(__file__).resolve().parent.parent
 BASH_HOOK = REPO_ROOT / "hooks" / "block_destructive_bash.py"
@@ -27,8 +28,9 @@ WRAPPER = "python scripts/trusted_gh.py run "
 _WORKERS = {}
 
 
-def shell_verdict(hook_path: Path, tool_name: str, command: str) -> str:
-    """Return the permission decision one shell gate gives `command`."""
+def shell_verdict(hook_path: Path, tool_name: str, command: str,
+                  cwd: str = str(REPO_ROOT)) -> str:
+    """Return the permission decision one shell gate gives `command` in `cwd`."""
     worker = _WORKERS.get(hook_path)
     if worker is None:
         worker = gate_corpus.HookWorker(hook_path)
@@ -37,7 +39,7 @@ def shell_verdict(hook_path: Path, tool_name: str, command: str) -> str:
         "hook_event_name": "PreToolUse",
         "tool_name": tool_name,
         "permission_mode": "default",
-        "cwd": str(REPO_ROOT),
+        "cwd": cwd,
         "tool_input": {"command": command},
     }
     _code, stdout, _stderr = worker.invoke(payload)
@@ -46,9 +48,9 @@ def shell_verdict(hook_path: Path, tool_name: str, command: str) -> str:
     return json.loads(stdout)["hookSpecificOutput"]["permissionDecision"]
 
 
-def bash_verdict(command: str) -> str:
-    """Return the Bash gate decision for `command`."""
-    return shell_verdict(BASH_HOOK, "Bash", command)
+def bash_verdict(command: str, cwd: str = str(REPO_ROOT)) -> str:
+    """Return the Bash gate decision for `command` in `cwd`."""
+    return shell_verdict(BASH_HOOK, "Bash", command, cwd)
 
 
 class ExpectationTable(unittest.TestCase):
@@ -124,10 +126,14 @@ class AbbreviatedOptionTest(ExpectationTable):
             ("git push --forc origin main", "deny"),
             ("git push --del origin feat/x", "ask"),
             ("git push --mirr origin", "deny"),
-            ("git reset --har HEAD~1", "ask"),
             ("git commit --amen", "ask"),
             ("rm --recur -f build", "ask"),
         ))
+        # The gate verifies the gate files at the reset target. HEAD~1 of the
+        # checkout can hold an older gate set that fails.
+        with tempfile.TemporaryDirectory() as scratch:
+            repository = create_scratch_repository(scratch, VALID_GATE_MODULES)
+            self.assertEqual(bash_verdict("git reset --har HEAD~1", repository), "ask")
 
 
 class WindowsGitNameTest(ExpectationTable):

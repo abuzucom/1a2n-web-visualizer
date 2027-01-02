@@ -45,6 +45,10 @@ its copies, `scripts/`, `hooks/`, `skills/`, `tests/`, `broker/`,
   `shared-files.json` records the local digest. The preset data made the full
   scan pass the limit of `tests/test_complete_gate_adoption_main.py`.
   `tests/test_local_path_scan_speed.py` covers the change.
+- `tests/test_reset_hard_consent.py` and
+  `tests/test_gate_bypass_regressions.py` run their hard reset cases in a
+  scratch repository. Older commits of this repository hold gate files that
+  fail static verification.
 
 ## Records from earlier updates
 

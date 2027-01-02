@@ -21,6 +21,9 @@ use [Semantic Versioning](https://semver.org/).
   file. That scan passed the 15 second limit of its test on the preset data.
 - Keep `actions/github-script` v9.0.0 in `quality-review-pr.yml`.
 - Keep the AgentLint step out of `sync-check.yml`.
+- Run the hard reset cases of `tests/test_reset_hard_consent.py` and
+  `tests/test_gate_bypass_regressions.py` in a scratch repository. The
+  expected verdicts stay the same.
 
 ### Added
 - Add `tests/test_local_path_scan_speed.py`. The test holds the faster scan
