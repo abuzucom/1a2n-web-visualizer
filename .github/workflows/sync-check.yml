@@ -191,9 +191,3 @@ jobs:
         run: python scripts/check_ascii.py plan/HANDOFF.md.example SECURITY.md.example CONTRIBUTING.md.example
       - name: Check dashes and ASCII in this repo's own prose
         run: python scripts/check_ascii.py README.md CHANGELOG.md docs/template-drift.md docs/project-orientation.md docs/pr-security-review.md SECURITY.md docs/repo-guide.md docs/gate-threat-model.md .github/PULL_REQUEST_TEMPLATE.md .github/ISSUE_TEMPLATE.md
-      - name: AgentLint (advisory)
-        uses: 0xmariowu/AgentLint@6cf433c4092ee10a3162c2f4ddd68ff13b5d4aff
-        with:
-          fail-below: '0'
-          format: md
-          output-dir: agentlint-report
