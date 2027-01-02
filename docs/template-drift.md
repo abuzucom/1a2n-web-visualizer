@@ -37,6 +37,14 @@ its copies, `scripts/`, `hooks/`, `skills/`, `tests/`, `broker/`,
   The template pins 1.6.2.
 - `.pre-commit-config.yaml` keeps the wider local file patterns of the
   hashing and secret checks.
+- `quality-review-pr.yml` keeps `actions/github-script` v9.0.0. The template
+  pins v7.1.0.
+- `sync-check.yml` drops the AgentLint step of the template.
+- `scripts/check_local_paths.py` classifies each distinct character once. It
+  also skips the path pattern on text without a profile root.
+  `shared-files.json` records the local digest. The preset data made the full
+  scan pass the limit of `tests/test_complete_gate_adoption_main.py`.
+  `tests/test_local_path_scan_speed.py` covers the change.
 
 ## Records from earlier updates
 
