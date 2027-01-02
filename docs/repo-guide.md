@@ -197,6 +197,10 @@ an ancestor of `develop`. Every reset in step 5 restores that condition.
   sync script. CI (`scripts/sync.py --check`) fails if any copy drifts. The
   assembled copy must stay under 64 KiB. This guide lives
   outside it.
+- Every version bump in `CHANGELOG.md` needs the same version in `package.json`
+  and in both root version fields of `package-lock.json`.
+  `tests/test_package_version_sync.py` holds the match. Dependabot changes
+  neither the changelog nor the package version.
 - `preset-inventory.csv` and `removed-presets.csv` must always change in
   lockstep with `index.js`, the affected chunk files, and any vendored pack.
   Never change one without the others. `tools/remove_presets.js` changes the

@@ -33,9 +33,9 @@ of `quality-review-pr.yml`. The job compares the check name itself. A fork
 pull request gets a skipped check and no provider key.
 
 Both callers pin the reusable workflow and `personas_ref` to agents-personas
-commit `e66cbfd223eecf1172cb9bcefe9e4f8038acb631`, version 1.19.1. Keeping one
-revision for both means the policy and its runner never diverge. Change the
-pin only on purpose. Record the change in `CHANGELOG.md`.
+commit `e66cbfd223eecf1172cb9bcefe9e4f8038acb631`, version 1.19.1. One
+revision for both keeps the policy and its runner together. Change the pin
+only on purpose. Record the change in `CHANGELOG.md`.
 
 After each tagged agents-personas release, run
 `python scripts/advance_personas_pin.py <version> <commit>`. Resolve the
@@ -48,8 +48,9 @@ manifest change needs an immutable-compliance merge after review.
 This repository vendors no adapter or response validator. The engine
 supplies both from the pinned revision.
 
-Both callers set `fail_on_block: true`. This setting makes a `BLOCK`
-verdict fail the check. A `NEEDS-HUMAN` verdict warns and concludes neutral.
+Both callers set `fail_on_block: true`. A `BLOCK` verdict fails the check. A
+`NEEDS-HUMAN` verdict warns and concludes neutral. A review that fails before
+a verdict also warns and concludes neutral. Neither result blocks a merge.
 
 A pull request from a fork receives a skipped check from the engine and no
 provider secret.
