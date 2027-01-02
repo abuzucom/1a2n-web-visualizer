@@ -24,7 +24,7 @@ class UncInfrastructurePathTests(unittest.TestCase):
         )
         for path, expected in paths:
             with self.subTest(path=path):
-                self.assertEqual(CORE._is_unc_path(path), expected)
+                self.assertEqual(CORE.is_unc_path(path), expected)
 
     def test_remote_yaml_stays_unopened(self):
         """Inspects unc markers and remote yaml without opening them."""
