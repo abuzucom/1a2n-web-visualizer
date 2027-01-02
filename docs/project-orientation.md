@@ -1,9 +1,6 @@
 # Project orientation
 
-Read `docs/repo-guide.md` before any change. It holds commands, protected
-paths, architecture, and gotchas.
+Repository: `abuzucom/1a2n-web-visualizer`.
+Policy source: `abuzucom/agents` at `122dbc7` (v2.92.0).
 
-Never hand-edit `src/vendor/*.min.js`, `src/presets-extra/`, the
-`butterchurnExtraImagesExp-part-N.js` files, `preset-inventory.csv`, or
-`removed-presets.csv`. Change presets only through `tools/remove_presets.js`.
-Never restore a curated-out preset.
+Read `docs/repo-guide.md` for commands, protected paths, and architecture.

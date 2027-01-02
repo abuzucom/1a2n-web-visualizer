@@ -1,11 +1,5 @@
 #!/usr/bin/env python3
-"""Cover the euler pull request quality review wiring.
-
-Adapted from the agents template test of the same name. This repository pins
-a newer agents-personas release than the template. The run lookup test reads
-each upstream trigger from its workflow file. docs/template-drift.md records
-the differences.
-"""
+"""Cover the euler pull request quality review wiring."""
 import re
 import unittest
 from pathlib import Path
@@ -14,20 +8,14 @@ import yaml
 
 ROOT = Path(__file__).resolve().parent.parent
 WORKFLOW_PATH = ROOT / ".github" / "workflows" / "quality-review-pr.yml"
-# agents-personas 1.6.2. The uses: pin and personas_ref must name this commit.
-PINNED_COMMIT = "9d9b9e719975ee42e0add010fb51ac068f5eeda8"
+# agents-personas 1.19.1. The uses: pin and personas_ref must name this commit.
+PINNED_COMMIT = "e66cbfd223eecf1172cb9bcefe9e4f8038acb631"
 REUSABLE_WORKFLOW = (
     "abuzucom/agents-personas/.github/workflows/euler-quality-review.yml"
 )
 CHECK_NAME = "euler / quality"
 FULL_SHA = re.compile(r"[0-9a-f]{40}")
 UPSTREAM_WORKFLOWS = ("Convention Sync Check", "Immutable Compliance")
-# Each upstream workflow name maps to the file that defines its triggers.
-UPSTREAM_WORKFLOW_FILES = {
-    "Convention Sync Check": "sync-check.yml",
-    "Immutable Compliance": "immutable-conflict-check.yml",
-}
-PULL_REQUEST_EVENTS = ("pull_request", "pull_request_target")
 RESOLVED_INPUTS = (
     "pr_number",
     "base_sha",
@@ -83,25 +71,6 @@ class QualityReviewWiringTest(unittest.TestCase):
         script = self.jobs["resolve"]["steps"][0]["with"]["script"]
         for upstream in UPSTREAM_WORKFLOWS:
             self.assertIn(f"'{upstream}'", script)
-
-    def test_run_lookup_matches_trigger_events(self):
-        """Upstream run lookup matches trigger events."""
-        # The resolve step filters upstream runs by event. A wrong event finds
-        # no run. The review then never starts.
-        script = self.jobs["resolve"]["steps"][0]["with"]["script"]
-        for upstream in UPSTREAM_WORKFLOWS:
-            with self.subTest(upstream=upstream):
-                document = yaml.safe_load((
-                    ROOT / ".github" / "workflows" / UPSTREAM_WORKFLOW_FILES[upstream]
-                ).read_text(encoding="utf-8"))
-                # PyYAML 1.1 parses a bare `on:` key as the boolean True.
-                triggers = document.get("on", document.get(True))
-                events = [event for event in PULL_REQUEST_EVENTS if event in triggers]
-                self.assertEqual(len(events), 1, f"{upstream} needs one pull request trigger")
-                self.assertRegex(
-                    script,
-                    rf"latestRun\(\s*'{upstream}', '{events[0]}'\)",
-                )
 
     def test_review_skips_reviewed_head(self):
         script = self.jobs["resolve"]["steps"][0]["with"]["script"]

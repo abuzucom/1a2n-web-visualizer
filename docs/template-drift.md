@@ -1,51 +1,74 @@
 # Template drift
 
-This repository adopts the agent-instruction template from
-[`abuzucom/agents`](https://github.com/abuzucom/agents). The template's
-`DRIFT.md` owns the drift policy and its three categories.
-`adopters/1a2n-web-visualizer.md` in the template owns the adopted-at commit
-and the taken and declined lists. This file owns the local differences and
-the reason for each.
+This file records local differences from the `abuzucom/agents` template.
+The template revision is `122dbc77eb2f087285ae5fbed471e8c2a13a8ca0` (v2.92.0).
 
-## Adopted revision
+## Taken
 
-Template commit `e05985f`, tag `v2.50.0`. Every policy and shared file
-matched the `2.50.0` digests in the template's `policy-digests.json` before
-adoption. The upgrade takes `scripts/`, `hooks/`, `tests/`, `skills/`, the
-three skill roots, `AGENTS.md`, `docs/agent-policy/*.md`, the client hook
-registrations, and the template workflows. `scripts/complete_gate_adoption.py`
-installed the gate set as one transaction.
+Everything that the sections below do not list. That includes the policy with
+its copies, `scripts/`, `hooks/`, `skills/`, `tests/`, `broker/`,
+`integrations/pi/`, the client settings, and five policy workflows.
 
-`scripts/sync.py --check-shared` compares the local shared files with the
-local `shared-files.json`. The check cannot read the template. A gate fix
-that lands upstream and not here passes that check. Compare against the
-template revision during each upgrade.
+## Declined
 
-## Not adopted
+- `release.yml`, `scripts/release.py`, and
+  `hooks/workflow-scripts.local.txt`. These files serve the source repository.
+- `docs/agent-policy/source-orientation.md`, `docs/gate-threat-model.md`,
+  `docs/review-read-check-coverage.md`, `docs/codeql-triage.md`,
+  `policy-digests.json`, `DRIFT.md`, and `adopters/`.
+- `LICENSE`, `SECURITY.md`, `CHANGELOG.md`, `README.md`, and the `.github`
+  templates as copies. A license needs its own decision.
+- The test modules that read a declined file: `test_release_*`,
+  `test_policy_size_report_*`,
+  `test_policy_marker_names`, and `test_source_publishing_scripts`.
 
-These template files serve only the template repository:
+## Current drift
 
-- `scripts/release.py`, `.github/workflows/release.yml`, and the
-  `tests/test_release_*.py` suites. This repository has its own publishing
-  process.
-- `DRIFT.md`, `adopters/`, `policy-digests.json`,
-  `docs/agent-policy/source-orientation.md`, `CONTRIBUTING.md.example`,
-  `SECURITY.md.example`, and `.github/FUNDING.yml`.
-- The template `README.md`, `CHANGELOG.md`, `LICENSE`, `SECURITY.md`, and
-  `docs/project-orientation.md` content.
+- `checks.yml` sets a 180 second shard limit. `sync-check.yml` keeps the
+  template limits.
+- `Makefile`, `sync-check.yml`, and `scripts/check_agent_prose_gate.py` name
+  the prose files of this repository.
+- `.gitattributes`, `.claudeignore`, `.editorconfig`, and `.gitignore` hold
+  the local entries after the template entries.
+- `hook-coverage-baseline.json` is the template file. The tool refuses to
+  write a baseline as root.
+- The review callers pin `abuzucom/agents-personas` v1.19.1 at
+  `e66cbfd223eecf1172cb9bcefe9e4f8038acb631`.
+  The template pins 1.6.2.
+- `.pre-commit-config.yaml` keeps the wider local file patterns of the
+  hashing and secret checks.
+- `quality-review-pr.yml` keeps `actions/github-script` v9.0.0. The template
+  pins v7.1.0.
+- `sync-check.yml` drops the AgentLint step of the template.
+- `scripts/check_local_paths.py` classifies each distinct character once. It
+  also skips the path pattern on text without a profile root. In ASCII text
+  without a match it scans only the lines that need decoding.
+  `shared-files.json` records the local digest. The preset data made the full
+  scan pass the limit of `tests/test_complete_gate_adoption_main.py`.
+  `tests/test_local_path_scan_speed.py` covers the change.
+- `tests/test_reset_hard_consent.py` and
+  `tests/test_gate_bypass_regressions.py` run their hard reset cases in a
+  scratch repository. Older commits of this repository hold gate files that
+  fail static verification.
+- `copy_gate_root` in `tests/test_pi_broker_snapshot.py` leaves out the preset
+  data. A copy with that data made the macOS job pass the 15 second limit of
+  the gate transaction tests.
 
-## What differs, and why
+## Records from earlier updates
 
-### `docs/project-orientation.md` and `docs/repo-guide.md`
+These records predate v2.92.0. Git history holds the full earlier file.
+The release replaced every template file that these records call changed.
+
+#### `docs/project-orientation.md` and `docs/repo-guide.md`
 
 Expected to differ. `scripts/sync.py` caps the assembled policy at 64 KiB.
 The template's `AGENTS.md` plus `docs/agent-policy/*.md` leave little room.
-The orientation stub therefore names only the paths that must never be
+The orientation stub names only the paths that must never be
 hand-edited and points to `docs/repo-guide.md`. The guide holds the full
 commands, protected paths, architecture, and gotchas outside the injected
 policy.
 
-### GitHub Actions pins
+#### GitHub Actions pins
 
 Expected to differ. Every action uses a full commit SHA with a release
 comment. Two pin sets coexist:
@@ -62,19 +85,19 @@ comment. Two pin sets coexist:
 The template workflows drop the AgentLint step. AgentLint is an unapproved
 third-party action.
 
-### Prose file lists
+#### Prose file lists
 
 Expected to differ. `sync-check.yml`, the `Makefile` `PROSE_FILES` list, and
 `TARGET_FILES` in `scripts/check_agent_prose_gate.py` name this repository's
 prose files instead of the template's.
 
-### Repository configuration files
+#### Repository configuration files
 
 Expected to differ. `.pre-commit-config.yaml` extends the Python checks to
 `tools/`. `.gitignore`, `.claudeignore`, `.editorconfig`, and
 `.gitattributes` keep this repository's entries beside the template entries.
 
-### `checks.yml`
+#### `checks.yml`
 
 Expected to differ. This repository's own workflow runs the application
 tests, preset validation, and HTML checks. Its four checker installs pin
@@ -82,9 +105,9 @@ Python 3.14 and install hashed wheels only, like the template workflows.
 `tests/test_scan_and_hash_wiring.py` counts nine checker installs instead of
 the template's five.
 
-### Persona review callers
+#### Persona review callers
 
-Expected to differ. Every agents-personas caller pins 1.6.2 at `9d9b9e7`.
+Expected to differ. Every agents-personas caller pins 1.19.1 at `e66cbfd`.
 The template pins 0.22.0 at `c43f459`. `abuzucom/agents#182` tracks the
 template pin. The affected files:
 
@@ -100,14 +123,14 @@ template pin. The affected files:
 pin. The quality wiring test reads each upstream workflow trigger from its
 workflow file and checks that the run lookup uses that event.
 
-### `hooks/_gate_core.py`
+#### `hooks/_gate_core.py`
 
 True drift. The file keeps this repository's lexical UNC path classification
 for infrastructure paths through `_is_unc_path`.
 `tests/test_unc_infrastructure_paths.py` covers it. `shared-files.json`
 records the local digest. Upstream review is pending.
 
-### Declined wiring assertions
+#### Declined wiring assertions
 
 Two template tests assert files that only the template repository ships.
 This adoption removes those two methods under recorded active human
@@ -122,7 +145,7 @@ sign-off. The other methods in each file still run.
   method expects `scripts/release.py` entries in
   `hooks/workflow-scripts.local.txt`.
 
-### Code scanning alerts in template files
+#### Code scanning alerts in template files
 
 Expected to differ. CodeQL reports nine alerts in template files copied
 unchanged. Maintainers dismissed each alert in this repository's code
@@ -142,7 +165,7 @@ scanning:
   checker from the base branch. It reads the pull request head as data only
   and keeps no credentials.
 
-### Checkers and tests this repository holds alone
+#### Checkers and tests this repository holds alone
 
 `scripts/check_protected_files.py` has no template counterpart.
 The template declined `check_protected_files.py`. The
@@ -150,7 +173,7 @@ server-side backstop for edits to `hooks/`, `.claude/`, `.codex/`, `.gemini/`,
 `.agents/`, and `docs/agent-policy/` is this repository's own, through
 [`protected-file-review.md`](protected-file-review.md).
 
-## Changing a template file here
+### Changing a template file here
 
 Record the change above. Open an issue in `abuzucom/agents` naming the file,
 the change, and whether it belongs upstream. The template adoption steps

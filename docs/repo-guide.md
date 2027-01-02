@@ -2,7 +2,7 @@
 
 Project orientation for agents and contributors. `docs/project-orientation.md`
 sends every agent here. The assembled policy has a 64 KiB limit. This
-guide therefore stays outside the injected policy. Read it before any change.
+guide stays outside the injected policy. Read it before any change.
 
 ## Commands
 
@@ -179,7 +179,7 @@ an ancestor of `develop`. Every reset in step 5 restores that condition.
 
 ## Gotchas
 
-- `file://` usage blocks `fetch()` of local JSON. The pages therefore inject
+- `file://` usage blocks `fetch()` of local JSON. The pages inject
   preset chunks as `<script>` tags instead of fetching the chunk files.
 - The pages enforce a strict CSP. Every addition must work under it.
 - Experimental textures stay out of memory at startup. Each part loads lazily
@@ -195,8 +195,12 @@ an ancestor of `develop`. Every reset in step 5 restores that condition.
   AGENTS.md plus `docs/agent-policy/*.md` and `docs/project-orientation.md`,
   produced by `python3 scripts/sync.py`. Edit those sources only, then run the
   sync script. CI (`scripts/sync.py --check`) fails if any copy drifts. The
-  assembled copy must stay under 64 KiB. This guide therefore lives
+  assembled copy must stay under 64 KiB. This guide lives
   outside it.
+- Every version bump in `CHANGELOG.md` needs the same version in `package.json`
+  and in both root version fields of `package-lock.json`.
+  `tests/test_package_version_sync.py` holds the match. Dependabot changes
+  neither the changelog nor the package version.
 - `preset-inventory.csv` and `removed-presets.csv` must always change in
   lockstep with `index.js`, the affected chunk files, and any vendored pack.
   Never change one without the others. `tools/remove_presets.js` changes the
@@ -269,7 +273,7 @@ an ancestor of `develop`. Every reset in step 5 restores that condition.
   `Preset load failed; skipping: {...}` warnings. Each warning comes from
   visualizer-core.js's graceful-degradation path (see "Graceful
   Degradation" in the README). That path auto-advances past a broken
-  preset without throwing. A broken import therefore looks clean unless
+  preset without throwing. A broken import looks clean unless
   someone reads the console. A failure also makes the controller fall
   forward through neighboring presets. Attribute a warning to a preset
   only when its own name appears in the warning after the walk requested
@@ -281,7 +285,7 @@ an ancestor of `develop`. Every reset in step 5 restores that condition.
   shaders. It reports `shader program link failed: Fragment shader is not
   compiled.` That failure comes from the renderer. It proves nothing about
   the presets. Mainline and `[EXP]` carry no custom shaders at all. A pass
-  from those batches therefore proves nothing here. Split the batch by whether a
+  from those batches proves nothing here. Split the batch by whether a
   preset has non-empty `warp`/`comp`. Compare the shader-bearing half
   against an already-shipped shader-heavy batch (`[EXP2]`) as the control.
   When both fail at the same rate, the result is environmental. That
@@ -327,11 +331,11 @@ The 1.15.0 security review recorded these findings without a code change.
 
 - `.github/workflows/gate-integrity.yml` falls back to the pull request
   copy of `scripts/check_gate_pr_integrity.py` when the base revision lacks
-  it. The base branch carries the checker. The fallback therefore stays unused.
+  it. The base branch carries the checker. The fallback stays unused.
   The job holds a read-only token. `docs/agent-policy/enforcement.md`
   documents the fallback as template behavior. Any change belongs upstream
   in `abuzucom/agents`.
 - Vercel sends no `X-Frame-Options` header. A `<meta>` CSP cannot set
-  `frame-ancestors`. Another site can therefore frame the hosted pages.
+  `frame-ancestors`. Another site can frame the hosted pages.
   Microphone audio never leaves the browser. The Caddy deployment sends
   `X-Frame-Options: DENY`.

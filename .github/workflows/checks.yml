@@ -46,6 +46,10 @@ jobs:
       # working tree. node_modules pushes that copy past the shard timeout on
       # Windows.
       - name: Run Python tests
+        # A template test copies the whole working tree. The copy of this
+        # tree outlasts the default shard limit.
+        env:
+          AGENTS_TEST_SHARD_TIMEOUT_SECONDS: '180'
         run: npm run test:py
       - name: Install dependencies
         run: npm ci --ignore-scripts
@@ -75,6 +79,10 @@ jobs:
         run: python3 scripts/sync.py --check-shared
 
       - name: Check no untested statement entered the hooks
+        # A template test copies the whole working tree. The copy of this
+        # tree outlasts the default shard limit.
+        env:
+          AGENTS_TEST_SHARD_TIMEOUT_SECONDS: '180'
         run: python3 scripts/check_hook_coverage.py
 
       - name: Check GitHub Actions are pinned
@@ -271,11 +279,19 @@ jobs:
         run: python3 -m lcov_cobertura coverage.lcov --output coverage-js.xml
 
       - name: Run Python unit tests
+        # A template test copies the whole working tree. The copy of this
+        # tree outlasts the default shard limit.
+        env:
+          AGENTS_TEST_SHARD_TIMEOUT_SECONDS: '180'
         # scripts/run_tests.py isolates each test class in its own process, so
         # a module-level global in one suite cannot leak into another.
         run: python3 scripts/run_tests.py
 
       - name: Measure Python unit test coverage
+        # A template test copies the whole working tree. The copy of this
+        # tree outlasts the default shard limit.
+        env:
+          AGENTS_TEST_SHARD_TIMEOUT_SECONDS: '180'
         # One in-process run. Tracing child processes would attach a tracer
         # that tests/test_check_hook_coverage.py asserts is absent.
         run: python3 -m coverage run -m unittest discover -s tests

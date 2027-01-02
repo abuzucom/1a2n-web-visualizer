@@ -4,6 +4,69 @@ This file records all notable changes to this project. The format loosely
 follows [Keep a Changelog](https://keepachangelog.com/). This project aims to
 use [Semantic Versioning](https://semver.org/).
 
+## [1.26.0] (2027-01-02)
+
+### Changed
+- Adopt `abuzucom/agents` v2.92.0. The set covers the policy, its copies,
+  the hooks, the checkers, the skills, the policy tests, and five workflows.
+  `docs/template-drift.md` lists the local differences.
+- Review pull requests with `abuzucom/agents-personas` v1.19.1. The foucault,
+  euler, and freeman reviews run on every pull request. The adorno, generay,
+  and havel reviews run on a label.
+- Raise the shard limit of the gate tests to 180 seconds in `checks.yml`.
+- Call the renamed path function in
+  `tests/test_unc_infrastructure_paths.py`.
+- Scan large data files faster in `scripts/check_local_paths.py`. The
+  findings stay the same. The gate adoption transaction scans every tracked
+  file. That scan passed the 15 second limit of its test on the preset data.
+- Keep `actions/github-script` v9.0.0 in `quality-review-pr.yml`.
+- Keep the AgentLint step out of `sync-check.yml`.
+- Run the hard reset cases of `tests/test_reset_hard_consent.py` and
+  `tests/test_gate_bypass_regressions.py` in a scratch repository. The
+  expected verdicts stay the same.
+- Leave the preset data out of the repository copies in
+  `tests/test_pi_broker_snapshot.py`. The gate tests read no preset data.
+
+### Added
+- Add `tests/test_local_path_scan_speed.py`. The test holds the faster scan
+  to the findings of a full scan.
+
+## [1.25.14] (2027-01-01)
+
+### Added
+
+- Add a Roadmap section to the README. It links the task index in the GitHub
+  issues.
+
+## [1.25.13] (2026-12-31)
+
+### Security
+- Bump PyYAML from 6.0.3 to 6.0.5 in `requirements-checkers.txt` and in the
+  three `.pre-commit-config.yaml` hooks that pin it. The 6.0.5 release limits
+  base 60 integer parsing for CVE-2026-142207. Only the policy scripts and tests
+  use PyYAML.
+
+### Changed
+- Bump ruff from 0.16.9 to 0.17.8 in `requirements-ruff.txt`. The `tools/`
+  lint check reports no finding under the new version.
+- Bump the agents-personas callers from 1.6.2 to 1.19.1. Every `uses:` pin and
+  `personas_ref` names commit `e66cbfd223eecf1172cb9bcefe9e4f8038acb631`.
+  The three wiring tests hold that commit.
+- A review that fails before a verdict now concludes neutral. Version 1.6.2
+  failed the check. A `BLOCK` verdict still fails the check.
+- Update `.compliance-tree-exemptions.json` for agents-personas 1.19.1. The
+  manifest binds three reusable workflows to the new commit. It also records
+  the SHA-256 of the matching `persona-review-labels.yml`.
+
+### Fixed
+- Set the version in `package.json` and `package-lock.json` to the newest
+  changelog version. Both files stated 1.25.3 while this changelog advanced.
+
+### Added
+- Add `tests/test_package_version_sync.py`. The test holds `package.json` and
+  `package-lock.json` to the newest changelog version. Every changelog version
+  bump now needs the same version in both files.
+
 ## [1.25.8] (2026-12-30)
 
 ### Added

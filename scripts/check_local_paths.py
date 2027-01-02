@@ -77,9 +77,14 @@ PROFILE_PATTERN = re.compile(
     # A user segment never starts with a dot, so `/home/..` is traversal.
     r"[\\/]+([^\\/\s\"'`<>|:*?,;()\[\]{}.][^\\/\s\"'`<>|:*?,;()\[\]{}]*)"
 )
+# Every PROFILE_PATTERN match holds one of these. The substring search skips
+# the slower pattern on a form that cannot match.
+PROFILE_ROOTS = tuple(separator + name for separator in ("/", "\\")
+                      for name in ("users", "documents and settings", "home"))
 ESCAPE_PATTERN = re.compile(r"\\(?:u([0-9a-fA-F]{4})|x([0-9a-fA-F]{2})|(\\))")
 HEX_BYTE_ESCAPE_GROUP = 2
 FAST_PATH_BLOCKERS = ("\\", "%", "&", "\x00")
+BLOCKER_PATTERN = re.compile("[" + re.escape("".join(FAST_PATH_BLOCKERS)) + "]")
 ALLOWLIST_PATH_PATTERN = re.compile(r"[A-Za-z0-9._@+=-]+(?:/[A-Za-z0-9._@+= -]+)*")
 ALLOWLIST_NAME_PATTERN = re.compile(r"[A-Za-z0-9][A-Za-z0-9._-]{1,63}")
 HUNK_PATTERN = re.compile(r"@@ -[0-9,]+ \+([0-9]+)")
@@ -155,9 +160,14 @@ def _decode_escape(match: re.Match) -> str:
 
 def _fold(text: str) -> str:
     """Apply NFKC, drop NUL and format characters, and casefold."""
+    if text.isascii():
+        # NFKC keeps ASCII text, and NUL is the only ASCII character to drop.
+        return text.replace("\x00", "").lower()
     text = unicodedata.normalize("NFKC", text)
-    text = "".join(ch for ch in text
-                   if ch != "\x00" and unicodedata.category(ch) != "Cf")
+    # A data line can hold millions of characters but few distinct ones.
+    for character in set(text):
+        if character == "\x00" or unicodedata.category(character) == "Cf":
+            text = text.replace(character, "")
     return text.casefold()
 
 
@@ -312,9 +322,28 @@ class Scanner:
     def scan_text(self, text: str, path: str) -> list:
         """Scan decoded text line by line. Line numbers are 1-based."""
         findings = []
+        skips_plain_lines = self._is_quiet(text)
         for number, line in enumerate(text.splitlines(), start=1):
+            if skips_plain_lines and not BLOCKER_PATTERN.search(line):
+                continue
             findings.extend(self.scan_line(line, path, number))
         return findings
+
+    def _is_quiet(self, text: str) -> bool:
+        """Return whether no plain line of ASCII `text` can hold a finding.
+
+        Lowercasing is the only change a line without a blocker receives. No
+        pattern matches across a line break, so a line match is a text match.
+        """
+        if not text.isascii():
+            return False
+        form = text.lower()
+        if any(root in form for root in PROFILE_ROOTS) and PROFILE_PATTERN.search(form):
+            return False
+        if self.token_pattern is not None and self.token_pattern.search(form):
+            return False
+        return self.home_pattern is None or not self.home_pattern.search(
+            form.replace("\\", "/"))
 
     def scan_line(self, line: str, path: str, number: int) -> list:
         """Return findings for one line, deduplicated across its forms.
@@ -332,7 +361,8 @@ class Scanner:
 
     def _match_form(self, form: str, path: str, number: int):
         """Yield (key, finding) pairs for one normalized form."""
-        for match in PROFILE_PATTERN.finditer(form):
+        may_match = any(root in form for root in PROFILE_ROOTS)
+        for match in PROFILE_PATTERN.finditer(form) if may_match else ():
             name = match.group(1)
             if name in self.full_identity or name in self.short_names:
                 yield ACCOUNT, Finding(path, number, "identity", ACCOUNT)
