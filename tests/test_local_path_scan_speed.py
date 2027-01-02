@@ -2,8 +2,10 @@
 """Hold the fast local path scan to the findings of a full scan."""
 import unicodedata
 import unittest
+from unittest.mock import patch
 
-from scripts.check_local_paths import Identity, PROFILE_PATTERN, _fold, build_scanner
+from scripts.check_local_paths import (
+    Identity, PROFILE_PATTERN, Scanner, _fold, build_scanner)
 
 LATIN_LIMIT = 0x250
 SOFT_HYPHEN = "\u00ad"
@@ -48,6 +50,23 @@ class LocalPathScanSpeedTest(unittest.TestCase):
         scanner = build_scanner("", Identity())
         self.assertIsNone(PROFILE_PATTERN.search("wave_r = bass * 0.5"))
         self.assertEqual(scanner.scan_line("wave_r = bass * 0.5", "preset.js", 1), [])
+
+    def test_text_scan_matches_line_scan(self) -> None:
+        scanner = build_scanner("", Identity(names=(SAMPLE_NAME,)))
+        filler = ("wave_r = bass * 0.5", "100% \\ready & set")
+        for probe in (*PROFILE_LINES, f"by {SAMPLE_NAME}", "plain"):
+            lines = (*filler, probe, *filler)
+            expected = [found for number, line in enumerate(lines, start=1)
+                        for found in scanner.scan_line(line, "notes.txt", number)]
+            with self.subTest(probe=ascii(probe)):
+                self.assertEqual(scanner.scan_text("\n".join(lines), "notes.txt"), expected)
+
+    def test_quiet_text_skips_plain_lines(self) -> None:
+        scanner = build_scanner("", Identity())
+        text = "wave_r = bass * 0.5\nname = a\\b\nwave_g = 1"
+        with patch.object(Scanner, "scan_line", autospec=True, return_value=[]) as scan_line:
+            scanner.scan_text(text, "preset.js")
+        self.assertEqual([call.args[3] for call in scan_line.call_args_list], [2])
 
 
 if __name__ == "__main__":

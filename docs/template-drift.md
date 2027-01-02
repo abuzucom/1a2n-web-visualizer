@@ -41,7 +41,8 @@ its copies, `scripts/`, `hooks/`, `skills/`, `tests/`, `broker/`,
   pins v7.1.0.
 - `sync-check.yml` drops the AgentLint step of the template.
 - `scripts/check_local_paths.py` classifies each distinct character once. It
-  also skips the path pattern on text without a profile root.
+  also skips the path pattern on text without a profile root. In ASCII text
+  without a match it scans only the lines that need decoding.
   `shared-files.json` records the local digest. The preset data made the full
   scan pass the limit of `tests/test_complete_gate_adoption_main.py`.
   `tests/test_local_path_scan_speed.py` covers the change.
