@@ -18,6 +18,15 @@ TIMEOUT_SECONDS = 120
 ALLOW_EVERYTHING = "import sys\nsys.exit(0)\n"
 ESCAPING_MEMBER = "../escape.txt"
 REPEATED_DECISIONS = 3
+# The preset data holds over 100 MB and no gate file. A copy with that data makes
+# one gate transaction pass the time limit on a slow runner.
+PRESET_DATA_EXCLUSIONS = (
+    ":(exclude)src/presets-extra",
+    ":(exclude)src/vendor",
+    ":(exclude)experimental-presets.json",
+    ":(exclude)experimental-exclusions.json",
+    ":(exclude)removed-presets.csv",
+)
 
 
 def run_git(repository: Path, *arguments: str) -> str:
@@ -64,8 +73,8 @@ def copy_tracked_files(target: Path, pathspecs: tuple = ()) -> None:
 
 
 def copy_gate_root(target: Path) -> None:
-    """Copy the tracked working files of this repository into a new repository."""
-    copy_tracked_files(target)
+    """Copy the tracked files except the preset data into a new repository."""
+    copy_tracked_files(target, PRESET_DATA_EXCLUSIONS)
 
 
 @functools.cache

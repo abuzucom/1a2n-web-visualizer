@@ -50,6 +50,9 @@ its copies, `scripts/`, `hooks/`, `skills/`, `tests/`, `broker/`,
   `tests/test_gate_bypass_regressions.py` run their hard reset cases in a
   scratch repository. Older commits of this repository hold gate files that
   fail static verification.
+- `copy_gate_root` in `tests/test_pi_broker_snapshot.py` leaves out the preset
+  data. A copy with that data made the macOS job pass the 15 second limit of
+  the gate transaction tests.
 
 ## Records from earlier updates
 

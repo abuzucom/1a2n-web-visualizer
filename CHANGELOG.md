@@ -24,6 +24,8 @@ use [Semantic Versioning](https://semver.org/).
 - Run the hard reset cases of `tests/test_reset_hard_consent.py` and
   `tests/test_gate_bypass_regressions.py` in a scratch repository. The
   expected verdicts stay the same.
+- Leave the preset data out of the repository copies in
+  `tests/test_pi_broker_snapshot.py`. The gate tests read no preset data.
 
 ### Added
 - Add `tests/test_local_path_scan_speed.py`. The test holds the faster scan
